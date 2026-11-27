@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Design tokens extracted from docs/design/quickprint-mock.png.
+   Brand colours alias Tailwind's green scale so the theme can be swapped in one place. */
+@theme inline {
+  --color-brand-50: #f0faf3;
+  --color-brand-100: #dcf3e4;
+  --color-brand-200: #bde6cc;
+  --color-brand-600: #168a44;
+  --color-brand-700: #137a3c; /* primary buttons, AA with white text */
+  --color-brand-800: #11632f;
+  --color-brand-900: #0f4d27; /* shop sidebar */
+  --color-ink: #14201a;
+  --color-muted: #55645c;
+  --color-line: #e3e9e5;
+  --color-canvas: #f4f7f5;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 1.125rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  @keyframes pop-in {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
